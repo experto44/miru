@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ka" data-l="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miru — დაყენება</title>
+<meta name="description" content="Subaru Forester-ის მონაცემები Android Auto-ს ეკრანზე. ნაბიჯ-ნაბიჯ დაყენება.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;700&family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, patient, like a good owner's manual: one thing at a time, nothing assumed.
+   IDEA   the printed installation leaflet that comes in the box, numbered plates down the page.
+   PICTURE the real car screen in a dark band, and a drawn phone screen beside every step.
+   COLOUR and TYPE  ink on clean paper, the app's own amber only on step plates and the car band; Noto Serif Georgian titles, Noto Sans Georgian text, Martian Mono numerals.
+   LAYOUT one phone-width column, one full-bleed dark band, steps as plates. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf9f4,#14110d);--ink:light-dark(#1e1b16,#f1e9dc);--mute:light-dark(#5f584d,#b4a996);
+ --line:light-dark(#e2dbcd,#3a332a);--card:light-dark(#fff,#1d1914);--amb:#e39b2d;--ambink:light-dark(#9a5f05,#f3b552);
+ --ok:light-dark(#2f7d4f,#6cc493);--warn:light-dark(#a8361c,#ff8a6e);--night:#100d0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+html[data-l=ka] [lang=en]:not(html),html[data-l=en] [lang=ka]:not(html){display:none!important}
+.col{max-width:640px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Noto Serif Georgian",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+h2{font-size:clamp(26px,5vw,34px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:6px}
+p{margin:.6em 0}
+a{color:var(--ambink)}
+b{font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:640px;margin:0 auto}
+.mark{font:700 15px "Martian Mono",monospace;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--amb);display:inline-block}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:0 14px;min-height:40px;display:grid;place-items:center;font:600 15px "Noto Sans Georgian",sans-serif;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.hero{padding:20px 0 28px}
+.hero p.lead{font-size:19px;color:var(--mute);margin-top:14px}
+.hero p.free{margin-top:14px}.hero p.free b{color:var(--ok)}
+.band{background:var(--night);padding:28px 0 22px;color:#f1e9dc}
+.band figure{margin:0 auto;max-width:900px;padding:0 16px}
+.band img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px #2c241b,0 20px 50px #000a}
+.band figcaption{font-size:14px;color:#b4a996;margin-top:12px;text-align:center}
+.need{margin:34px 0 8px;display:grid;gap:12px}
+.need li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.need ul{padding:0;margin:0;display:grid;gap:14px}
+.tick{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:var(--bg);font-weight:700}
+.need small{display:block;color:var(--mute);font-size:15px}
+.box{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px;margin:18px 0}
+.box.warn{border-color:var(--amb)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 22px;border-radius:14px;background:var(--amb);color:#1a1208;font-weight:700;font-size:18px;text-decoration:none;margin:16px 0;text-align:center}
+.f{display:grid;gap:6px;margin:14px 0}
+.f label{font-weight:600;margin-top:8px}
+.f input,.f textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:52px;width:100%}
+.f input:focus-visible,.f textarea:focus-visible{outline:3px solid var(--amb);outline-offset:1px;border-color:var(--amb)}
+.f [aria-invalid=true]{border-color:var(--warn)}
+.f .btn{border:0;cursor:pointer;width:100%;font-family:inherit}
+.f .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.msg{margin:4px 0 0;font-weight:600}.msg:empty{display:none}.msg.ok{color:var(--ok)}.msg.bad{color:var(--warn)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--amb)}
+.btn.off{background:var(--line);color:var(--mute);pointer-events:none}
+.steps{margin-top:44px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:30px 0;border-top:1.5px solid var(--line)}
+.no{font:700 26px "Martian Mono",monospace;width:56px;height:56px;border-radius:14px;background:var(--amb);color:#1a1208;display:grid;place-items:center}
+.step ol,.step ul{padding-left:1.25em;margin:.5em 0}.step li{margin:.45em 0}
+.time{font-size:14px;color:var(--mute);margin-top:4px}
+.k{font-weight:600;background:light-dark(#f1ebdf,#2a241c);border-radius:6px;padding:1px 7px;white-space:nowrap}
+/* drawn phone */
+.ph{width:min(250px,100%);margin:18px auto 4px;border:9px solid #1b1814;border-radius:30px;background:#fff;color:#1f1f1f;font:14px/1.35 system-ui,sans-serif;overflow:hidden;box-shadow:0 14px 30px #0002}
+.ph .bar{height:22px;background:#f3f3f3;display:flex;justify-content:center;align-items:center}.ph .bar::after{content:"";width:60px;height:6px;border-radius:3px;background:#d0d0d0}
+.ph .sc{padding:12px;min-height:190px;display:grid;gap:9px;align-content:start}
+.row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:#f4f4f4}
+.row.hl{background:#fff4dc;box-shadow:0 0 0 2.5px var(--amb)}
+.av{width:30px;height:30px;border-radius:50%;background:#7a5af5;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.av.ring{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--amb)}
+.srch{flex:1;height:30px;border-radius:15px;background:#eceff1}
+.gbtn{background:#01875f;color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600}
+.gbtn.hl{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--amb)}
+.chk{width:18px;height:18px;border-radius:4px;border:2px solid #888;flex:none}.chk.on{background:#1a73e8;border-color:#1a73e8}
+.dim{color:#777;font-size:12px}
+.lbl{font-weight:600}
+.pin{border-radius:12px;background:#fff;box-shadow:0 4px 18px #0003;padding:12px;display:grid;gap:8px}
+.pin .f{border-bottom:2px solid #1a73e8;font:600 18px "Martian Mono",monospace;letter-spacing:.2em;padding:2px}
+.cap{font-size:14px;color:var(--mute);text-align:center;margin:6px 0 0}
+details{border-top:1.5px solid var(--line)}
+details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:700;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:700 24px "Martian Mono",monospace;color:var(--ambink)}
+details[open] summary::after{content:"–"}
+details>div{padding:0 0 16px}
+.adp{display:grid;gap:10px;margin:12px 0}
+.adp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-radius:12px;background:light-dark(#f4efe5,#221d16)}
+.adp span:not(.tag){font-size:14px;color:var(--mute);grid-column:1/-1}
+.tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;align-self:start}
+.tag.g{background:var(--ok);color:var(--bg)}.tag.a{background:var(--amb);color:#1a1208}.tag.r{background:var(--warn);color:var(--bg)}
+section.more{padding:40px 0 10px}
+footer{padding:36px 20px 48px;color:var(--mute);font-size:14px;max-width:640px;margin:0 auto}
+@media(max-width:599px){.step{grid-template-columns:1fr;gap:10px}.no{width:46px;height:46px;font-size:22px;border-radius:12px}}
+@media(min-width:760px){.band{padding:40px 0 28px}.step{grid-template-columns:64px 1fr;gap:22px}.no{width:64px;height:64px;font-size:30px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="mark"><i></i><span class="appname">Miru</span></div>
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="ka" aria-pressed="true">ქარ</button>
+  <button type="button" data-set="en" aria-pressed="false">ENG</button>
+ </div>
+</header>
+
+<main>
+<div class="col hero">
+ <h1><span lang="ka">თქვენი <span style="white-space:nowrap">Subaru-ს</span> მონაცემები მანქანის დიდ ეკრანზე</span><span lang="en">Your Subaru's data on the car's big screen</span></h1>
+ <p class="lead" lang="ka">ზეთის და ვარიატორის ტემპერატურა, ძაბვა, საბურავების წნევა, ოთხივე წამყვანი თვლის მუშაობა და საწვავის ხარჯი. ყველაფერი Android Auto-ში, ჩვეულებრივი ტელეფონით და პატარა ადაპტერით.</p>
+ <p class="lead" lang="en">Engine and CVT oil temperature, battery voltage, tyre pressure, how the AWD shares power, and fuel use. All in Android Auto, with your own phone and a small adapter.</p>
+ <p class="free" lang="ka"><b>ტესტირების დროს აპი უფასოა.</b> ერთადერთი, რასაც გთხოვთ: მოგვწერეთ, რა მოგეწონათ და რა არა.</p>
+ <p class="free" lang="en"><b>Free while in testing.</b> All we ask: tell us what you liked and what you didn't.</p>
+</div>
+
+<div class="band">
+ <figure>
+  <img src="car.jpg" width="800" height="400" alt="The app on the car screen: AWD chassis with tyre pressures on the left, six temperatures on the right">
+  <figcaption><span lang="ka">ასე გამოიყურება მანქანის ეკრანზე. ციფრები ნამდვილია, Forester SK-დან.</span><span lang="en">This is how it looks on the car screen. Real numbers from a Forester SK.</span></figcaption>
+ </figure>
+</div>
+
+<div class="col">
+ <div class="need">
+  <h2><span lang="ka">რა გჭირდებათ</span><span lang="en">What you need</span></h2>
+  <ul>
+   <li><span class="tick">✓</span><div><b lang="ka">Subaru Forester, 2019 წლიდან (SK)</b><b lang="en">Subaru Forester, 2019 or newer (SK)</b>
+    <small lang="ka">აპი მხოლოდ ამ მოდელზეა შემოწმებული. სხვა Subaru-ზე შეიძლება ნაწილობრივ იმუშაოს, მაგრამ ამას ვერ დაგპირდებით.</small>
+    <small lang="en">Tested on this model only. On other Subarus it may partly work, but we can't promise it.</small></div></li>
+   <li><span class="tick">✓</span><div><b lang="ka">Android ტელეფონი</b><b lang="en">An Android phone</b>
+    <small lang="ka">Samsung, Xiaomi, Pixel და სხვა. iPhone-ზე ჯერ არ მუშაობს.</small><small lang="en">Samsung, Xiaomi, Pixel and others. iPhone is not supported yet.</small></div></li>
+   <li><span class="tick">✓</span><div><b lang="ka">მანქანაში Android Auto</b><b lang="en">Android Auto in the car</b>
+    <small lang="ka">თუ ტელეფონს მანქანასთან აერთებთ და ეკრანზე რუკა ან მუსიკა გამოდის, Android Auto გაქვთ.</small><small lang="en">If your phone shows maps or music on the car screen, you have it.</small></div></li>
+   <li><span class="tick">✓</span><div><b lang="ka">OBD ადაპტერი Bluetooth-ით</b><b lang="en">A Bluetooth OBD adapter</b>
+    <small lang="ka">პატარა მოწყობილობა, რომელიც საჭის ქვეშ ერთდება. რომელი იყიდოთ, ქვემოთ, 1-ელ ნაბიჯშია.</small><small lang="en">A small plug that goes under the steering wheel. Which one to buy is in step 1.</small></div></li>
+   <li><span class="tick">✓</span><div><b lang="ka">Google-ის ანგარიში (Gmail)</b><b lang="en">A Google account (Gmail)</b>
+    <small lang="ka">ის, რომლითაც ტელეფონზე Play Store-ში შედიხართ. როგორ გაიგოთ, მე-2 ნაბიჯშია.</small><small lang="en">The one your phone's Play Store uses. Step 2 shows how to find it.</small></div></li>
+  </ul>
+ </div>
+
+ <div class="box warn">
+  <p lang="ka"><b>რატომ გვჭირდება თქვენი Gmail?</b> აპი ჯერ ტესტირების ეტაპზეა და Play Store-ის ძებნაში არ ჩანს. Google მას მხოლოდ იმ ადამიანებს აჩვენებს, ვისი Gmail-იც ტესტერების სიაში ჩავწერეთ. ამიტომ ჯერ მე-3 ნაბიჯზე ჩაწერეთ თქვენი Gmail, ჩვენ კი სიაში დაგამატებთ. ეს უფასოა: ბარათის მონაცემებს არავინ გთხოვთ.</p>
+  <p lang="en"><b>Why do we need your Gmail?</b> The app is still in testing and does not appear in Play Store search. Google shows it only to people whose Gmail we have added to the tester list. So you enter your Gmail in step 3, and we add you to the list. It's free: nobody will ask for your card.</p>
+ </div>
+
+ <div class="steps">
+  <h2><span lang="ka">დაყენება, 7 ნაბიჯი</span><span lang="en">Setup in 7 steps</span></h2>
+  <p style="color:var(--mute)"><span lang="ka">სულ დაახლოებით 20 წუთი, მე-4 ნაბიჯზე ჩვენს პასუხს თუ არ ჩავთვლით. ნაბიჯები რიგრიგობით გაიარეთ.</span><span lang="en">About 20 minutes in all, not counting the wait for our reply in step 4. Go through the steps in order.</span></p>
+
+  <!-- 1 -->
+  <div class="step" id="s1"><div class="no">1</div><div>
+   <h3><span lang="ka">იყიდეთ ადაპტერი</span><span lang="en">Buy an adapter</span></h3>
+   <p lang="ka">ადაპტერი მანქანას და ტელეფონს ერთმანეთთან აკავშირებს. ის უნდა იყოს <b>ჩვეულებრივი Bluetooth-ით</b>: არა Wi-Fi-ით და არა მხოლოდ „Bluetooth LE / 4.0“-ით, რომელიც iPhone-ისთვისაა. რაც უკეთესია ადაპტერი, მით უფრო სწრაფად იცვლება ციფრები ეკრანზე.</p>
+   <p lang="en">The adapter links the car to your phone. It must use <b>classic Bluetooth</b>: not Wi-Fi, and not "Bluetooth LE / 4.0 only" (those are made for iPhone). A better adapter makes the numbers on screen update faster.</p>
+   <div class="adp">
+    <div><b>Vpeak ELM327 (Bluetooth)</b><span class="tag g" lang="ka">ჩვენ ამას ვიყენებთ</span><span class="tag g" lang="en">What we use</span>
+     <span lang="ka">აპი ამ ადაპტერით არის შემოწმებული.</span><span lang="en">The app is tested with this one.</span></div>
+    <div><b>OBDLink LX Bluetooth</b><span class="tag a" lang="ka">ყველაზე სწრაფი</span><span class="tag a" lang="en">Fastest</span>
+     <span lang="ka">ძვირია, მაგრამ ციფრები ყველაზე ხშირად ახლდება. ჩვენ არ შეგვიმოწმებია.</span><span lang="en">Pricier, but updates most often. Not tested by us.</span></div>
+    <div><b lang="ka">იაფი პატარა ლურჯი „ELM327 v2.1“</b><b lang="en">Cheap small blue "ELM327 v2.1"</b><span class="tag r" lang="ka">არ გირჩევთ</span><span class="tag r" lang="en">Avoid</span>
+     <span lang="ka">ხშირად ნელია და კავშირი უწყდება.</span><span lang="en">Often slow, and the link keeps dropping.</span></div>
+   </div>
+   <p lang="ka"><b>სად ერთდება:</b> საჭის ქვეშ, მუხლის სიმაღლეზე, მარცხნივ, არის ტრაპეციის ფორმის ბუდე 16 კონტაქტით. ადაპტერი ბოლომდე ჩადეთ. მისი იქ დატოვება შეიძლება.</p>
+   <p lang="en"><b>Where it plugs in:</b> under the steering wheel, at knee height on the left, there is a trapezoid socket with 16 pins. Push the adapter all the way in. You can leave it there.</p>
+  </div></div>
+
+  <!-- 2 -->
+  <div class="step" id="s2"><div class="no">2</div><div>
+   <h3><span lang="ka">გაიგეთ თქვენი Google-ის მეილი</span><span lang="en">Find your Google email</span></h3>
+   <ol lang="ka"><li>ტელეფონზე გახსენით <b>Play Store</b>, სამკუთხა ფერადი ხატულა.</li><li>ზედა მარჯვენა კუთხეში დააჭირეთ <b>მრგვალ სურათს</b> ან ასოს.</li><li>სახელის ქვეშ ეწერება მეილი, მაგალითად <span class="k">nino.beridze@gmail.com</span>. ეს გჭირდებათ.</li></ol>
+   <ol lang="en"><li>Open <b>Play Store</b> on your phone (the coloured triangle).</li><li>Tap the <b>round picture</b> or letter in the top right corner.</li><li>Under your name you'll see an email, like <span class="k">nino.beridze@gmail.com</span>. That's the one.</li></ol>
+   <div class="ph" aria-hidden="true"><div class="bar"></div><div class="sc">
+    <div style="display:flex;gap:8px;align-items:center"><div class="srch"></div><div class="av ring">N</div></div>
+    <div class="row hl" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="lbl">Nino Beridze</span><span>nino.beridze@gmail.com</span></div>
+    <div class="row">Manage apps &amp; device</div><div class="row">Payments &amp; subscriptions</div>
+   </div></div>
+   <p class="cap"><span lang="ka">ზემოთ მარჯვნივ მრგვალი სურათი, ქვემოთ თქვენი მეილი</span><span lang="en">Round picture top right, your email below it</span></p>
+  </div></div>
+
+  <!-- 3 -->
+  <div class="step" id="s3"><div class="no">3</div><div>
+   <h3><span lang="ka">ჩაწერეთ სახელი და Gmail</span><span lang="en">Enter your name and Gmail</span></h3>
+   <p lang="ka">Gmail ზუსტად ის ჩაწერეთ, რაც მე-2 ნაბიჯზე ნახეთ. ერთი ასოს შეცდომაც კი საკმარისია, რომ Play აპი არ გაჩვენოთ.</p>
+   <p lang="en">Type the Gmail exactly as you saw it in step 2. One wrong letter and Play won't show you the app.</p>
+   <form class="f" id="join" novalidate>
+    <label for="jn"><span lang="ka">სახელი</span><span lang="en">Name</span></label>
+    <input id="jn" name="name" autocomplete="name" maxlength="80">
+    <label for="je">Gmail</label>
+    <input id="je" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="nino.beridze@gmail.com" required>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit"><span lang="ka">გაგზავნა</span><span lang="en">Send</span></button>
+    <p class="msg" role="status" aria-live="polite"></p>
+   </form>
+  </div></div>
+
+  <!-- 4 -->
+  <div class="step" id="s4"><div class="no">4</div><div>
+   <h3><span lang="ka">მეორე დღეს დააყენეთ აპი</span><span lang="en">Next day, install the app</span></h3>
+   <p class="time"><span lang="ka">ჩვეულებრივ 1 დღის განმავლობაში</span><span lang="en">Usually within 1 day</span></p>
+   <ol lang="ka"><li>ტესტერებში 1 დღის განმავლობაში დაგამატებთ.</li><li>მეორე დღეს ეს გვერდი <b>ტელეფონზე</b> გახსენით და დააჭირეთ ქვემოთ პირველ ღილაკს. გაიხსნება Google-ის გვერდი.</li><li>დააჭირეთ <b>Become a tester</b> („გახდი ტესტერი“).</li><li>დაბრუნდით აქ და დააჭირეთ მეორე ღილაკს. Play Store-ში დააჭირეთ <b>Install</b>.</li></ol>
+   <ol lang="en"><li>We add you to the testers within 1 day.</li><li>The next day open this page <b>on your phone</b> and tap the first button below. A Google page opens.</li><li>Tap <b>Become a tester</b>.</li><li>Come back here and tap the second button. In Play Store tap <b>Install</b>.</li></ol>
+   <a class="btn" href="https://play.google.com/apps/internaltest/4699130871772298055" target="_blank" rel="noopener"><span lang="ka">1. გახდი ტესტერი</span><span lang="en">1. Become a tester</span></a>
+   <a class="btn alt" href="https://play.google.com/store/apps/details?id=ge.subarutool.aa" target="_blank" rel="noopener"><span lang="ka">2. გახსენი Play Store-ში</span><span lang="en">2. Open in Play Store</span></a>
+   <p class="cap" style="margin-top:0"><span lang="ka">ღილაკები მხოლოდ მაშინ იმუშავებს, როცა ტესტერებში დაგამატებთ. მანამდე Google წერს, რომ გვერდი ვერ მოიძებნა: ცოტა ხანში სცადეთ თავიდან.</span><span lang="en">The buttons work only once we've added you. Before that Google says the page can't be found: try again a bit later.</span></p>
+   <div class="ph" aria-hidden="true"><div class="bar"></div><div class="sc">
+    <div class="lbl">Join the test</div><div class="dim">You are not a tester yet.</div>
+    <div class="gbtn hl">Become a tester</div>
+    <div class="dim" style="margin-top:6px">Then:</div><div class="row">download it on <b>Google Play</b></div>
+   </div></div>
+   <p class="cap"><span lang="ka">ჯერ მწვანე ღილაკი, მერე Google Play-ის ბმული</span><span lang="en">Green button first, then the Google Play link</span></p>
+   <p lang="ka">Play-ში აპს შეიძლება ეწეროს <span class="k">ge.subarutool.aa</span>. ეს ჩვენი აპია, ტესტის დროს Play მას ასე აჩვენებს.</p>
+   <p lang="en">Play may show the app as <span class="k">ge.subarutool.aa</span>. That's us: during testing Play shows it that way.</p>
+   <p lang="ka">თუ Play წერს „არ არის ხელმისაწვდომი“, 15–30 წუთი დაიცადეთ და ბმული თავიდან გახსენით.</p>
+   <p lang="en">If Play says the app "isn't available", wait 15–30 minutes and open the link again.</p>
+  </div></div>
+
+  <!-- 5 -->
+  <div class="step" id="s5"><div class="no">5</div><div>
+   <h3><span lang="ka">დააკავშირეთ ადაპტერი ტელეფონს</span><span lang="en">Pair the adapter with your phone</span></h3>
+   <p class="time"><span lang="ka">ერთხელ, პირველ დღეს</span><span lang="en">Once, on day one</span></p>
+   <ol lang="ka"><li>დაქოქეთ მანქანა. ადაპტერზე ნათურა აინთება.</li><li>ტელეფონზე: <span class="k">Settings</span> (პარამეტრები) → <span class="k">Connections</span> → <span class="k">Bluetooth</span>. Bluetooth ჩართეთ.</li><li>სიაში მოძებნეთ <b>OBDII</b> (ან სახელი, რომელშიც OBD ან ELM ურევია) და დააჭირეთ.</li><li>თუ კოდს მოგთხოვთ, ჩაწერეთ <span class="k">1234</span>. თუ არ გაუვიდა, <span class="k">0000</span>.</li></ol>
+   <ol lang="en"><li>Start the car. A light on the adapter comes on.</li><li>On the phone: <span class="k">Settings</span> → <span class="k">Connections</span> → <span class="k">Bluetooth</span>. Turn Bluetooth on.</li><li>Find <b>OBDII</b> in the list (or a name with OBD or ELM in it) and tap it.</li><li>If it asks for a code, type <span class="k">1234</span>. If that fails, <span class="k">0000</span>.</li></ol>
+   <div class="ph" aria-hidden="true"><div class="bar"></div><div class="sc">
+    <div class="lbl">Bluetooth</div><div class="dim">Available devices</div>
+    <div class="row">Galaxy Buds</div><div class="row hl"><b>OBDII</b></div>
+    <div class="pin"><span class="dim">Bluetooth pairing request</span><div class="f">1234</div><span style="color:#1a73e8;font-weight:600;text-align:right">OK</span></div>
+   </div></div>
+   <p class="cap"><span lang="ka">აირჩიეთ OBDII და ჩაწერეთ 1234</span><span lang="en">Pick OBDII and type 1234</span></p>
+   <p lang="ka">Samsung-ზე მენიუ ასეა. სხვა ტელეფონზე ჩაწერეთ „Bluetooth“ პარამეტრების ძებნაში.</p>
+   <p lang="en">These are Samsung menu names. On other phones, type "Bluetooth" in the Settings search.</p>
+  </div></div>
+
+  <!-- 6 -->
+  <div class="step" id="s6"><div class="no">6</div><div>
+   <h3><span lang="ka">გახსენით აპი ტელეფონზე</span><span lang="en">Open the app on your phone</span></h3>
+   <ol lang="ka"><li>გახსენით <b class="appname">Miru</b>.</li><li>აპი ნებართვას გთხოვთ. ყველგან დააჭირეთ <b>Allow</b> (დაშვება):
+     <ul><li><b>Nearby devices</b>: ადაპტერთან დასაკავშირებლად. ეს აუცილებელია.</li><li><b>Notifications</b>: გაფრთხილებებისთვის (მაგ. ზეთი გადახურდა).</li><li><b>Location</b>: ზუსტი სიჩქარისა და ამინდისთვის. სასურველია, მაგრამ აუცილებელი არ არის.</li></ul></li>
+    <li>დააჭირეთ <b>Choose adapter</b> და სიიდან აირჩიეთ <b>OBDII</b>.</li><li>ზემოთ მწვანე წერტილი ნიშნავს, რომ ადაპტერი დაკავშირდა.</li></ol>
+   <ol lang="en"><li>Open <b class="appname">Miru</b>.</li><li>It asks for permissions. Tap <b>Allow</b> each time:
+     <ul><li><b>Nearby devices</b>: to reach the adapter. Required.</li><li><b>Notifications</b>: for warnings (for example, oil too hot).</li><li><b>Location</b>: for exact speed and the weather. Helpful, not required.</li></ul></li>
+    <li>Tap <b>Choose adapter</b> and pick <b>OBDII</b>.</li><li>A green dot at the top means the adapter is connected.</li></ol>
+  </div></div>
+
+  <!-- 7 -->
+  <div class="step" id="s7"><div class="no">7</div><div>
+   <h3><span lang="ka">ჩართეთ მანქანის ეკრანზე</span><span lang="en">Open it on the car screen</span></h3>
+   <ol lang="ka"><li>ტელეფონი მანქანას ჩვეულებრივად შეუერთეთ: კაბელით ან უსადენოდ, როგორც რუკისთვის აკეთებთ.</li><li>მანქანის ეკრანზე გახსენით აპების სია (ბადის ხატულა) და დააჭირეთ <b class="appname">Miru</b>-ს.</li><li>პირველად ეს <b>დაყენებულ მანქანაში</b> გააკეთეთ, არა სვლისას.</li></ol>
+   <ol lang="en"><li>Connect the phone to the car as usual: cable or wireless, same as for maps.</li><li>On the car screen open the app list (the grid icon) and tap <b class="appname">Miru</b>.</li><li>Do this the first time <b>while parked</b>, not while driving.</li></ol>
+   <p lang="ka"><b>ხატულა არ ჩანს?</b> ტელეფონზე: <span class="k">Settings</span> → ძებნაში ჩაწერეთ <span class="k">Android Auto</span> → <span class="k">Customize launcher</span> → მონიშნეთ <b class="appname">Miru</b>.</p>
+   <p lang="en"><b>No icon?</b> On the phone: <span class="k">Settings</span> → search <span class="k">Android Auto</span> → <span class="k">Customize launcher</span> → tick <b class="appname">Miru</b>.</p>
+   <div class="ph" aria-hidden="true"><div class="bar"></div><div class="sc">
+    <div class="lbl">Customize launcher</div>
+    <div class="row"><span class="chk on"></span>Maps</div><div class="row"><span class="chk on"></span>Spotify</div>
+    <div class="row hl"><span class="chk on"></span><b class="appname">Miru</b></div><div class="row"><span class="chk"></span>Calendar</div>
+   </div></div>
+   <p class="cap"><span lang="ka">აპის გვერდით უნდა იყოს ლურჯი თოლია</span><span lang="en">The app needs a blue tick</span></p>
+   <div class="box"><p lang="ka" style="margin:0"><b>მზადაა.</b> შემდეგ ჯერზე არაფრის გაკეთება არ დაგჭირდებათ: დაჯექით, დაქოქეთ, ტელეფონი შეაერთეთ და აპი თვითონ დაუკავშირდება ადაპტერს.</p><p lang="en" style="margin:0"><b>Done.</b> Next time there's nothing to do: get in, start the engine, connect the phone, and the app finds the adapter by itself.</p></div>
+  </div></div>
+ </div>
+
+ <section class="more" id="help">
+  <h2><span lang="ka">თუ რამე არ გამოვიდა</span><span lang="en">If something doesn't work</span></h2>
+  <div style="margin-top:14px">
+  <details><summary><span lang="ka">„გახდი ტესტერი“ წერს, რომ გვერდი ვერ მოიძებნა</span><span lang="en">"Become a tester" says the page can't be found</span></summary><div>
+   <p lang="ka">ჯერ არ დაგვიმატებიხართ ან ბმული სხვა Google ანგარიშით გახსენით. თუ 2 დღე გავიდა, ქვემოთ მოგვწერეთ.</p><p lang="en">We haven't added you yet, or the link opened with another Google account. If it's been 2 days, write to us below.</p></div></details>
+  <details><summary><span lang="ka">Play წერს, რომ აპი ხელმისაწვდომი არ არის</span><span lang="en">Play says the app isn't available</span></summary><div>
+   <p lang="ka">ორი მიზეზი შეიძლება იყოს. ერთი: ბმული გახსენით სხვა Google ანგარიშით, ვიდრე ფორმა შეავსეთ (Play Store-ში მრგვალ სურათზე დაჭერით ანგარიშს შეცვლით). მეორე: ჩაწერიდან ჯერ ცოტა დრო გავიდა. დაიცადეთ 30 წუთი.</p><p lang="en">Either the link was opened with a different Google account than the one in the form (switch account by tapping the round picture in Play Store), or it's too soon: wait 30 minutes.</p></div></details>
+  <details><summary><span lang="ka">აპი მანქანის ეკრანზე არ ჩანს</span><span lang="en">The app doesn't show in the car</span></summary><div>
+   <p lang="ka">შეამოწმეთ, რომ აპი Play Store-იდან დააყენეთ, ჩვენი ბმულით. სხვა გზით დაყენებულ აპს მანქანა არ აჩვენებს. შემდეგ გაიარეთ მე-7 ნაბიჯის „Customize launcher“. ბოლოს ტელეფონი გამოაერთეთ და თავიდან შეაერთეთ.</p>
+   <p lang="ka"><b>თუ მაინც არ ჩანს</b>, ჩართეთ Android Auto-ს დეველოპერის რეჟიმი: <span class="k">Settings</span> → ძებნაში <span class="k">Android Auto</span> → ბოლოში <b>Version</b>-ზე 10-ჯერ დააჭირეთ → დაეთანხმეთ → ზედა მარჯვენა <b>⋮</b> → <span class="k">Developer settings</span> → ჩართეთ <span class="k">Unknown sources</span>. ტელეფონი თავიდან შეაერთეთ.</p><p lang="en">Make sure it came from Play Store through our link: the car hides apps installed any other way. Then do "Customize launcher" from step 7, and unplug and replug the phone.</p>
+   <p lang="en"><b>Still missing?</b> Turn on Android Auto developer mode: <span class="k">Settings</span> → search <span class="k">Android Auto</span> → tap <b>Version</b> at the bottom 10 times → agree → top-right <b>⋮</b> → <span class="k">Developer settings</span> → turn on <span class="k">Unknown sources</span>. Reconnect the phone.</p></div></details>
+  <details><summary><span lang="ka">წერია „ადაპტერი ჯერ არ ჩანს“</span><span lang="en">It says the adapter is not in range</span></summary><div>
+   <p lang="ka">ძრავი ჩართულია? ადაპტერი ბოლომდეა ჩადებული და ნათურა ანთია? აპი თავისით ცდის თავიდან, რამდენიმე წამში ერთხელ. თუ ადაპტერს სხვა აპიც იყენებს (მაგ. Car Scanner), ის დახურეთ: ადაპტერს ერთდროულად მხოლოდ ერთ აპთან შეუძლია მუშაობა.</p><p lang="en">Is the engine on, the adapter pushed fully in, its light on? The app retries every few seconds. Close other OBD apps (like Car Scanner): an adapter talks to one app at a time.</p></div></details>
+  <details><summary><span lang="ka">ციფრის წინ „~“ წერია</span><span lang="en">There's a "~" before a number</span></summary><div>
+   <p lang="ka">ეს ნიშნავს, რომ ადაპტერი არ არის დაკავშირებული და გარე ტემპერატურა ამინდის პროგნოზიდან მოდის. ადაპტერის დაკავშირების შემდეგ ნამდვილი ციფრი გამოჩნდება.</p><p lang="en">The adapter isn't connected, so the outside temperature comes from the weather forecast. Real numbers appear once the adapter connects.</p></div></details>
+  <details><summary><span lang="ka">აპი მანქანაში რამეს ცვლის?</span><span lang="en">Does the app change anything in the car?</span></summary><div>
+   <p lang="ka">არა. აპი მხოლოდ კითხულობს მონაცემებს, იგივეს, რასაც სერვისის დიაგნოსტიკა. მანქანის პარამეტრებს არ ცვლის. სვლისას ტელეფონზე ნუ იმუშავებთ: ეკრანზე ყველაფერი თვითონ ჩანს.</p><p lang="en">No. It only reads data, the same a service scan reads. It changes no car settings. Don't handle the phone while driving: everything shows on the screen by itself.</p></div></details>
+  </div>
+  <div class="box" style="margin-top:28px">
+   <p lang="ka" style="margin:0 0 4px"><b>პასუხი ვერ იპოვეთ?</b> მოგვწერეთ. პასუხს თქვენს Gmail-ზე მიიღებთ.</p>
+   <p lang="en" style="margin:0 0 4px"><b>Still stuck?</b> Write to us. We'll answer to your Gmail.</p>
+   <form class="f" id="ask" novalidate>
+    <label for="ae">Gmail</label>
+    <input id="ae" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required>
+    <label for="am"><span lang="ka">რა არ გამოვიდა?</span><span lang="en">What went wrong?</span></label>
+    <textarea id="am" name="message" rows="4" maxlength="300" required></textarea>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" style="margin-bottom:0"><span lang="ka">გაგზავნა</span><span lang="en">Send</span></button>
+    <p class="msg" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer>
+ <p lang="ka"><span class="appname">Miru</span> დამოუკიდებელი აპია და Subaru-სთან კავშირი არ აქვს. Subaru და Forester Subaru Corporation-ის სავაჭრო ნიშნებია. ჩვენ ვინახავთ მხოლოდ იმას, რასაც ფორმაში ჩაწერთ, და მას მხოლოდ ტესტერების სიისთვის და თქვენთვის პასუხის გასაცემად ვიყენებთ.</p>
+ <p lang="en"><span class="appname">Miru</span> is an independent app, not made by or linked to Subaru. Subaru and Forester are trademarks of Subaru Corporation. We keep only what you type in the form, and use it only for the tester list and to answer you.</p>
+</footer>
+
+<script>
+{
+ const NAME = "Miru";             // app name: change here once it is chosen
+ const ENDPOINT = "https://script.google.com/macros/s/AKfycbyLeh8eqGeiV2njAtFfS0_9c1LFfm0d-vdxMghDQd1xI-443a4y0mh2ywie2UD8_5iI/exec";                // Apps Script web app URL (writes to the "Miru testers" sheet)
+ for (const e of document.querySelectorAll(".appname")) e.textContent = NAME;
+ document.title = NAME + " — " + (document.documentElement.dataset.l === "en" ? "setup" : "დაყენება");
+ const T = {
+  ka: { email: "შეამოწმეთ Gmail: ასე უნდა გამოიყურებოდეს name@gmail.com", msg: "დაწერეთ, რა არ გამოვიდა.", wait: "იგზავნება…", joined: "მიღებულია! 1 დღის განმავლობაში დაგამატებთ. მეორე დღეს გადადით მე-4 ნაბიჯზე.", asked: "მიღებულია. გიპასუხებთ Gmail-ზე.", fail: "ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან." },
+  en: { email: "Check the Gmail: it should look like name@gmail.com", msg: "Write what went wrong.", wait: "Sending…", joined: "Got it! We'll add you within 1 day. Next day, go to step 4.", asked: "Got it. We'll answer to your Gmail.", fail: "Couldn't send. Check your internet and try again." } };
+ const t = k => T[document.documentElement.dataset.l === "en" ? "en" : "ka"][k];
+ const okMail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+ for (const f of document.querySelectorAll("form.f")) {
+  const m = f.querySelector(".msg"), b = f.querySelector("button");
+  const say = (k, cls) => { m.textContent = t(k); m.className = "msg " + (cls || ""); };
+  f.addEventListener("submit", async ev => {
+   ev.preventDefault();
+   const mail = f.elements.email; mail.value = mail.value.trim().toLowerCase();
+   mail.setAttribute("aria-invalid", String(!okMail(mail.value)));
+   if (!okMail(mail.value)) { say("email", "bad"); mail.focus(); return; }
+   if (f.elements.message && !f.elements.message.value.trim()) { say("msg", "bad"); f.elements.message.focus(); return; }
+   if (!ENDPOINT) { say("fail", "bad"); return; }
+   const data = new URLSearchParams(new FormData(f)); data.set("lang", document.documentElement.dataset.l);
+   b.disabled = true; say("wait");
+   try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: data });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.err || "fail");
+    say(f.id === "join" ? "joined" : "asked", "ok"); f.reset();
+    if (f.id === "join") try { localStorage.setItem("joined", "1"); } catch (e) {}
+   } catch (e) { say(e.message === "email" ? "email" : "fail", "bad"); }
+   b.disabled = false;
+  });
+ }
+ const root = document.documentElement, btns = document.querySelectorAll(".lang button");
+ const setL = l => {
+  root.dataset.l = l; root.lang = l;
+  for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.set === l));
+  document.title = NAME + " — " + (l === "en" ? "setup" : "დაყენება");
+  try { localStorage.setItem("lang", l); } catch (e) {}
+ };
+ for (const b of btns) b.addEventListener("click", () => setL(b.dataset.set));
+ let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+ if (saved === "en" || saved === "ka") setL(saved);
+}
+</script>
+</body>
+</html>
