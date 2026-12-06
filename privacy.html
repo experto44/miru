@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miru — Privacy policy</title>
+<meta name="description" content="Privacy policy of Miru: Gauges for Subaru. The app collects no data and has no internet access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@700&family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Same leaflet as index.html: ink on paper, the app's amber only on the mark. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf9f4,#14110d);--ink:light-dark(#1e1b16,#f1e9dc);--mute:light-dark(#5f584d,#b4a996);
+ --line:light-dark(#e2dbcd,#3a332a);--card:light-dark(#fff,#1d1914);--amb:#e39b2d;--ambink:light-dark(#9a5f05,#f3b552)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Georgian",system-ui,sans-serif}
+html[data-l=ka] [lang=en]:not(html),html[data-l=en] [lang=ka]:not(html){display:none!important}
+.col{max-width:640px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:640px;margin:0 auto}
+.mark{font:700 15px "Martian Mono",monospace;display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--amb);display:inline-block}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:0 14px;min-height:40px;display:grid;place-items:center;font:600 15px "Noto Sans Georgian",sans-serif;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Noto Serif Georgian",Georgia,serif;font-weight:800;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,42px);margin:20px 0 6px}
+h2{font-size:22px;margin:30px 0 6px}
+.date{color:var(--mute);font-size:15px}
+.box{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px 20px;margin:20px 0}
+a{color:var(--ambink)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="mark" href="./"><i aria-hidden="true"></i>Miru</a>
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="ka" aria-pressed="false" lang="ka">ქართ</button>
+  <button type="button" data-set="en" aria-pressed="true">EN</button>
+ </div>
+</header>
+<main class="col">
+
+<section lang="en">
+ <h1>Privacy policy</h1>
+ <p class="date">Miru: Gauges for Subaru (ge.subarutool.iot) · 7 December 2026</p>
+ <div class="box"><b>In short:</b> Miru collects no personal data, shares nothing, and has no internet access. Everything it reads from your car stays on your phone.</div>
+
+ <h2>What the app reads</h2>
+ <p>Miru connects over Bluetooth to the OBD-II adapter you choose and reads engine, transmission, chassis and tyre data from your car: temperatures, voltage, speed, fuel use, steering angle, tyre pressure and stored trouble codes. It shows this data on the Android Auto screen, on the phone, and on an Android head unit in monitor mode.</p>
+
+ <h2>What is stored, and where</h2>
+ <ul>
+  <li>Your settings (language, units, currency, fuel price, chosen adapter, gauge layout).</li>
+  <li>A trip log used for fuel cost: start and end time, distance and fuel used per trip.</li>
+ </ul>
+ <p>Both are stored only in the app's private storage on your phone. They are removed when you clear the app's data or uninstall it.</p>
+
+ <h2>What is not done</h2>
+ <ul>
+  <li>No account, no sign-in.</li>
+  <li>No location access: the app does not request location permission.</li>
+  <li>No internet permission: the app cannot send anything anywhere.</li>
+  <li>No ads, no analytics, no crash reporting services, no third-party SDKs that collect data.</li>
+ </ul>
+
+ <h2>Permissions</h2>
+ <ul>
+  <li><b>Nearby devices (Bluetooth connect)</b>: to talk to your OBD-II adapter.</li>
+  <li><b>Foreground service (connected device)</b>: to keep the adapter connection while the car screen is open and the phone is in your pocket.</li>
+ </ul>
+
+ <h2>Commands sent to the car</h2>
+ <p>Miru only reads data. The one command it can send is "clear trouble codes", and only when you press Clear while the car is parked.</p>
+
+ <h2>Children</h2>
+ <p>The app is meant for drivers and is not directed at children.</p>
+
+ <h2>Changes and contact</h2>
+ <p>If this policy changes, the new version will be published on this page with a new date. Questions: use the developer email shown on the app's Google Play page.</p>
+ <p>Miru is not affiliated with or endorsed by Subaru Corporation.</p>
+</section>
+
+<section lang="ka">
+ <h1>კონფიდენციალურობის პოლიტიკა</h1>
+ <p class="date">Miru: Gauges for Subaru (ge.subarutool.iot) · 7 დეკემბერი, 2026</p>
+ <div class="box"><b>მოკლედ:</b> Miru პერსონალურ მონაცემებს არ აგროვებს, არავის არაფერს უზიარებს და ინტერნეტთან წვდომა არ აქვს. ყველაფერი, რასაც მანქანიდან კითხულობს, თქვენს ტელეფონში რჩება.</div>
+
+ <h2>რას კითხულობს აპი</h2>
+ <p>Miru Bluetooth-ით უერთდება თქვენ მიერ არჩეულ OBD-II ადაპტერს და კითხულობს მანქანის მონაცემებს: ტემპერატურებს, ძაბვას, სიჩქარეს, წვას, საჭის კუთხეს, საბურავების წნევას და შეცდომის კოდებს. მონაცემები ჩანს Android Auto-ს ეკრანზე, ტელეფონზე და მონიტორის რეჟიმში Android მონიტორზე.</p>
+
+ <h2>რა ინახება და სად</h2>
+ <ul>
+  <li>პარამეტრები (ენა, ერთეულები, ვალუტა, საწვავის ფასი, არჩეული ადაპტერი, ციფრების განლაგება).</li>
+  <li>მგზავრობების ჟურნალი ხარჯის დასათვლელად: დაწყების და დასრულების დრო, მანძილი და დახარჯული საწვავი.</li>
+ </ul>
+ <p>ორივე ინახება მხოლოდ ტელეფონში, აპის დახურულ საცავში, და იშლება აპის მონაცემების წაშლისას ან აპის წაშლისას.</p>
+
+ <h2>რას არ აკეთებს</h2>
+ <ul>
+  <li>არც ანგარიში, არც შესვლა.</li>
+  <li>მდებარეობას არ ითხოვს.</li>
+  <li>ინტერნეტის ნებართვა არ აქვს: ვერსად ვერაფერს გააგზავნის.</li>
+  <li>არც რეკლამა, არც ანალიტიკა, არც მონაცემების შემგროვებელი სხვისი SDK.</li>
+ </ul>
+
+ <h2>ნებართვები</h2>
+ <ul>
+  <li><b>ახლომდებარე მოწყობილობები (Bluetooth)</b>: OBD-II ადაპტერთან კავშირისთვის.</li>
+  <li><b>ფონური სერვისი (დაკავშირებული მოწყობილობა)</b>: ადაპტერთან კავშირი რომ არ გაწყდეს, როცა მანქანის ეკრანი ღიაა და ტელეფონი ჯიბეშია.</li>
+ </ul>
+
+ <h2>მანქანისთვის გაგზავნილი ბრძანებები</h2>
+ <p>Miru მხოლოდ კითხულობს. ერთადერთი ბრძანება, რისი გაგზავნაც შეუძლია, შეცდომის კოდების წაშლაა, და მხოლოდ მაშინ, როცა გაჩერებულ მანქანაში „წაშლას“ დააჭერთ.</p>
+
+ <h2>ბავშვები</h2>
+ <p>აპი მძღოლებისთვისაა და ბავშვებზე არ არის გათვლილი.</p>
+
+ <h2>ცვლილებები და კონტაქტი</h2>
+ <p>პოლიტიკის შეცვლისას ახალი ვერსია ამავე გვერდზე გამოქვეყნდება ახალი თარიღით. კითხვებისთვის: Google Play-ის გვერდზე მითითებული დეველოპერის ელფოსტა.</p>
+ <p>Miru არ არის დაკავშირებული Subaru Corporation-თან.</p>
+</section>
+
+</main>
+<script>
+(function(){
+ var root=document.documentElement,btns=document.querySelectorAll('.lang button');
+ function set(l){root.dataset.l=l;root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});try{localStorage.setItem('miru-lang',l)}catch(e){}}
+ btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+ var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('miru-lang')}catch(e){}
+ set(q==='ka'||q==='en'?q:(s==='ka'||s==='en'?s:((navigator.language||'').indexOf('ka')===0?'ka':'en')));
+})();
+</script>
+</body>
+</html>
