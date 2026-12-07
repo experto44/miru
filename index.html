@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miru — დაყენება</title>
-<meta name="description" content="Subaru Forester-ის მონაცემები Android Auto-ს ეკრანზე. ნაბიჯ-ნაბიჯ დაყენება.">
+<meta name="description" content="Subaru-ს მონაცემები Android Auto-ს ეკრანზე: ზეთის და ვარიატორის ტემპერატურა, ბუსტი, საბურავების წნევა, საწვავის ხარჯი. ტესტირების დროს უფასოა.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ka_GE">
+<meta property="og:url" content="https://experto44.github.io/miru/">
+<meta property="og:title" content="Miru — Subaru-ს მონაცემები მანქანის ეკრანზე">
+<meta property="og:description" content="ზეთის და ვარიატორის ტემპერატურა, ბუსტი, საბურავების წნევა, საწვავის ხარჯი და შეცდომის კოდები Android Auto-ში. ტესტირების დროს უფასოა.">
+<meta property="og:image" content="https://experto44.github.io/miru/car-ka.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;700&family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700;800&display=swap" rel="stylesheet">
@@ -359,7 +368,8 @@ footer{padding:36px 20px 48px;color:var(--mute);font-size:14px;max-width:640px;m
   try { localStorage.setItem("lang", l); } catch (e) {}
  };
  for (const b of btns) b.addEventListener("click", () => setL(b.dataset.set));
- let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+ let saved = new URLSearchParams(location.search).get("lang");
+ if (saved !== "en" && saved !== "ka") try { saved = localStorage.getItem("lang"); } catch (e) {}
  if (saved === "en" || saved === "ka") setL(saved);
 }
 </script>
